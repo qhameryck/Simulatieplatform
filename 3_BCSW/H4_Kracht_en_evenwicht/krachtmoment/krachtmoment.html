@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krachtmoment · het draai-effect van een kracht</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptKrachtmoment.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Krachtmoment: het draai-effect van een kracht</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Deur of steeksleutel met draaipunt, kracht en afstand r"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Grafiek van het krachtmoment"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Kracht F</span><b id="rF"></b></div>
+      <div class="tile"><span>Afstand r</span><b id="rR"></b></div>
+      <div class="tile"><span>Loodrecht deel F<sub>⊥</sub></span><b id="rFl"></b></div>
+      <div class="tile"><span>Krachtmoment M</span><b id="rM"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Kracht</h3>
+        <div class="ctl">
+          <label for="fSlider"><span>Grootte F</span> <output id="fSliderOut">20 N</output></label>
+          <input id="fSlider" type="range" min="0" max="50" step="1" value="20">
+        </div>
+        <div class="ctl">
+          <label for="rSlider"><span>Afstand r tot het draaipunt</span> <output id="rSliderOut">0,80 m</output></label>
+          <input id="rSlider" type="range" min="0" max="0.9" step="0.01" value="0.8">
+        </div>
+        <div class="ctl">
+          <label for="aSlider"><span>Hoek θ</span> <output id="aSliderOut">90 °</output></label>
+          <input id="aSlider" type="range" min="0" max="180" step="1" value="90">
+        </div>
+        <div class="buttons">
+          <button id="pushBtn" class="primary" type="button">Duwen</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <label class="pick">Voorwerp
+          <select id="setupSel">
+            <option value="door" selected>deur</option>
+            <option value="spanner">steeksleutel</option>
+          </select>
+        </label>
+        <label class="pick">Draaizin
+          <select id="signSel">
+            <option value="1" selected>tegenwijzerzin (+)</option>
+            <option value="-1">wijzerzin (−)</option>
+          </select>
+        </label>
+        <label class="pick">Grafiek
+          <select id="graphSel">
+            <option value="r" selected>M en r</option>
+            <option value="F">M en F</option>
+            <option value="theta">M en θ</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="compBtn" type="button">F<sub>⊥</sub></button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

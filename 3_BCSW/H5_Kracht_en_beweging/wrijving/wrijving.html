@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wrijving · Trekken aan een blokje</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="styleWrijving.css">
+  <script src="scriptWrijving.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Wrijving: trekken aan een blokje</h1>
+  </header>
+
+  <!-- 1. Simulation: block on the left, P-Fw graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="friction-block" aria-label="Blokje op een ondergrond met de trekkracht P en de wrijvingskracht Fw als pijlen"></canvas></div>
+      <div class="stage"><canvas class="friction-graph" aria-label="Grafiek van de wrijvingskracht Fw in functie van de trekkracht P"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Trekkracht</span><b id="rP">0,0 N</b></div>
+      <div class="tile fw"><span>Wrijvingskracht F<sub>w</sub></span><b id="rFw">0,0 N</b></div>
+      <div class="tile"><span>Resulterende kracht</span><b id="rFres">0,0 N</b></div>
+      <div class="tile"><span>Snelheid</span><b id="rV">0,00 m/s</b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state rest">rust: statische wrijving</b></div>
+    </div>
+
+  </section>
+
+  <!-- 2. Control panel: separate from the simulation, with its own background -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group group-p">
+        <h3>Trekkracht P</h3>
+        <div class="ctl">
+          <label for="pSlider">Sleep om P te kiezen <output id="pOut">0,0 N</output></label>
+          <input id="pSlider" type="range" min="0" max="15" step="0.1" value="0">
+        </div>
+        <div class="buttons">
+          <button id="rampBtn" class="primary" type="button">P langzaam opdrijven</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <label class="pick">Massa
+          <select id="massSel">
+            <option value="1">1 kg</option>
+            <option value="2" selected>2 kg</option>
+            <option value="4">4 kg</option>
+          </select>
+        </label>
+        <label class="pick">Ondergrond
+          <select id="surfSel">
+            <option value="wood" selected>hout op hout</option>
+            <option value="rubber">rubber op beton</option>
+            <option value="ice">staal op ijs</option>
+          </select>
+        </label>
+        <p class="info"><span>Wrijvingscoëfficiënten</span><b id="muInfo">μ<sub>s</sub> = 0,50 &nbsp;&nbsp; μ<sub>d</sub> = 0,30</b></p>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">F<sub>z</sub> en F<sub>n</sub></button>
+          <button id="theoryBtn" type="button">Verloop grafiek</button>
+          <button id="valuesBtn" class="active" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

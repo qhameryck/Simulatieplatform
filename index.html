@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fysica-simulaties</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styleBasis.css">
+  <link rel="stylesheet" href="mainPage.css">
+  <script src="mainPage.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fysica-simulaties</h1>
+    <p class="sub">Simulaties om vooraan in de klas te tonen. Kies een jaar, een hoofdstuk en een onderdeel.</p>
+  </header>
+
+  <!-- Tabs per year. New chapter: add a button in "chapters" and a <div class="chapter"> with the same id -->
+  <div class="tabs years" role="tablist" aria-label="Jaren">
+    <button class="tab" id="tab-jaar3" type="button" role="tab" aria-controls="jaar3">3de jaar</button>
+    <button class="tab" id="tab-jaar5" type="button" role="tab" aria-controls="jaar5">5de jaar</button>
+    <button class="tab" id="tab-jaar6" type="button" role="tab" aria-controls="jaar6">6de jaar</button>
+  </div>
+
+  <!-- 3de jaar -->
+  <section class="year" id="jaar3" role="tabpanel" aria-labelledby="tab-jaar3">
+    <div class="tabs chapters" role="tablist" aria-label="Hoofdstukken 3de jaar">
+      <button class="tab" id="tab-jaar3-h4" type="button" role="tab" aria-controls="jaar3-h4">H4: Kracht en evenwicht</button>
+      <button class="tab" id="tab-jaar3-h5" type="button" role="tab" aria-controls="jaar3-h5">H5: Kracht en beweging</button>
+    </div>
+
+    <div class="chapter" id="jaar3-h4" role="tabpanel" aria-labelledby="tab-jaar3-h4">
+      <div class="cards">
+        <a class="card" href="3_BCSW/H4_Kracht_en_evenwicht/normaalkracht/normaalkracht.html">
+          <span class="ref">§1.1 · p. 129</span>
+          <h3>Normaalkracht</h3>
+          <p>Duw of trek aan een kist en zie hoe het oppervlak terugduwt.</p>
+        </a>
+        <a class="card" href="3_BCSW/H4_Kracht_en_evenwicht/rust/rust.html">
+          <span class="ref">§1.2 · p. 131</span>
+          <h3>Resulterende kracht en rust</h3>
+          <p>Jonas en Lukas duwen tegen een baal hooi: wanneer blijft die in rust?</p>
+        </a>
+        <a class="card" href="3_BCSW/H4_Kracht_en_evenwicht/krachtmoment/krachtmoment.html">
+          <span class="ref">§2.1 · p. 134</span>
+          <h3>Krachtmoment</h3>
+          <p>Duw tegen een deur of steeksleutel en verander kracht, afstand en hoek.</p>
+        </a>
+        <a class="card" href="3_BCSW/H4_Kracht_en_evenwicht/evenwicht/evenwicht.html">
+          <span class="ref">§2.2 · p. 136</span>
+          <h3>Evenwichtsvoorwaarden</h3>
+          <p>Leg twee massa’s op een wip en laat los.</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="chapter" id="jaar3-h5" role="tabpanel" aria-labelledby="tab-jaar3-h5">
+      <div class="cards">
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/wrijving/wrijving.html">
+          <span class="ref">§1.1 · p. 144</span>
+          <h3>Wrijving</h3>
+          <p>Trek steeds harder aan een blokje en volg live waar je zit op de P-F<sub>w</sub>-grafiek.</p>
+        </a>
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/erb/erb.html">
+          <span class="ref">§1.2 · p. 147</span>
+          <h3>Resulterende kracht en ERB</h3>
+          <p>Een renner tegen wrijving en wind: wanneer blijft de snelheid constant?</p>
+        </a>
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/snelheidsgrootte/snelheidsgrootte.html">
+          <span class="ref">§2.2 · p. 151</span>
+          <h3>Snelheidsgrootte</h3>
+          <p>Een curlingsteen versnelt of vertraagt door de resulterende kracht.</p>
+        </a>
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/bocht/bocht.html">
+          <span class="ref">§2.3 · p. 154</span>
+          <h3>Snelheidsrichting: de bocht</h3>
+          <p>Rijd door een bocht op een droge weg, een natte weg of ijzel.</p>
+        </a>
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/kogelslinger/kogelslinger.html">
+          <span class="ref">§2.3 · p. 154</span>
+          <h3>Snelheidsrichting: kogelslingeren</h3>
+          <p>Slinger een kogel rond en laat los.</p>
+        </a>
+        <a class="card" href="3_BCSW/H5_Kracht_en_beweging/trampoline/trampoline.html">
+          <span class="ref">§2.4 · p. 155</span>
+          <h3>Snelheidszin</h3>
+          <p>Spring op een trampoline en bekijk het keerpunt.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5de jaar -->
+  <section class="year" id="jaar5" role="tabpanel" aria-labelledby="tab-jaar5">
+    <p class="empty">Nog geen simulaties.</p>
+  </section>
+
+  <!-- 6de jaar -->
+  <section class="year" id="jaar6" role="tabpanel" aria-labelledby="tab-jaar6">
+    <div class="tabs chapters" role="tablist" aria-label="Hoofdstukken 6de jaar">
+      <button class="tab" id="tab-jaar6-h4" type="button" role="tab" aria-controls="jaar6-h4">H4: 2D-bewegingen</button>
+      <button class="tab" id="tab-jaar6-h5" type="button" role="tab" aria-controls="jaar6-h5">H5: Arbeid en energie</button>
+    </div>
+
+    <div class="chapter" id="jaar6-h4" role="tabpanel" aria-labelledby="tab-jaar6-h4">
+      <p class="empty">Nog geen simulaties.</p>
+    </div>
+
+    <div class="chapter" id="jaar6-h5" role="tabpanel" aria-labelledby="tab-jaar6-h5">
+      <p class="empty">Nog geen simulaties.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

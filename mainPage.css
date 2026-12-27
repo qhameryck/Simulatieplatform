@@ -1,0 +1,93 @@
+/* =========================================================
+   Overzichtspagina – kaartjes per onderwerp
+   ========================================================= */
+
+.sub {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--mass);
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--mass);
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Nog niet klaar: grijs en niet klikbaar */
+.card.soon {
+  border-left-color: var(--line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Paragraaf en pagina in het handboek */
+.card .ref {
+  color: var(--mass);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+
+/* ---------- Tabs: jaar en hoofdstuk ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.years {
+  border-bottom: 3px solid #3d5566;
+}
+
+.years .tab {
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  padding: 10px 22px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+
+.years .tab[aria-selected="true"] {
+  background: #3d5566;
+  border-color: #3d5566;
+  color: #fff;
+}
+
+.chapters {
+  margin-bottom: 14px;
+}
+
+.chapters .tab {
+  background: var(--panel);
+}
+
+.chapters .tab[aria-selected="true"] {
+  border-color: var(--mass);
+  box-shadow: inset 0 -4px 0 var(--mass);
+}
+
+.empty {
+  color: var(--muted);
+  margin: 0;
+}

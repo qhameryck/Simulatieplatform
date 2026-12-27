@@ -1,0 +1,158 @@
+/* =========================================================
+   Wrijving – trekken aan een blokje (demo voor het bord)
+   De basisopmaak komt uit ../styleBasis.css.
+   Hier staat enkel wat deze simulatie extra nodig heeft.
+   ========================================================= */
+
+
+/* ---------- 1. Blokje en grafiek naast elkaar (onder elkaar op een smal scherm) ---------- */
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 800px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+canvas.friction-block,
+canvas.friction-graph {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 100vh - 560px, 520px);   /* simulatie + knoppen passen samen op het scherm */
+}
+
+
+/* ---------- 2. Live waarden (tegels onder de simulatie) ---------- */
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.tile {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 2px;
+}
+
+.tile span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tile b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+
+.tile.fw b {
+  color: var(--bad);
+}
+
+/* Toestand van het blokje: groen = rust, oranje = schuift */
+.tile b.state {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1rem;
+  align-self: center;
+}
+
+.state.rest {
+  color: var(--ok);
+}
+
+.state.slide {
+  color: var(--mass);
+}
+
+
+/* ---------- 3. Bediening in groepen ---------- */
+
+/* Eigen kader met een andere achtergrond: duidelijk los van de tekening en de grafiek */
+.controlpanel {
+  margin-top: 18px;
+  background: #e3e9ef;
+  border: 1px solid #c5d0d9;
+  border-top: 4px solid #3d5566;
+  border-radius: 12px;
+  padding: 12px 18px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.controlpanel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #3d5566;
+}
+
+.controlpanel .group {
+  background: var(--panel);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.group {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px 14px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.group h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.group .buttons button {
+  font-size: 1rem;
+}
+
+.pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .readout { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Info onder de keuzelijsten: wrijvingscoëfficiënten van de gekozen ondergrond */
+.info {
+  margin: 0;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: grid;
+}
+
+.info b {
+  color: var(--fg);
+  font-size: 1.1rem;
+}

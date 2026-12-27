@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Normaalkracht · het oppervlak duwt terug</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptNormaalkracht.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Normaalkracht: het oppervlak duwt terug</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Kist op een oppervlak met de zwaartekracht, de normaalkracht en een extra kracht"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Grafiek van de normaalkracht in functie van de extra kracht"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Zwaartekracht F<sub>z</sub></span><b id="rFz"></b></div>
+      <div class="tile"><span>Extra kracht F</span><b id="rF"></b></div>
+      <div class="tile"><span>Soort</span><b id="rDir"></b></div>
+      <div class="tile"><span>Normaalkracht F<sub>n</sub></span><b id="rFn"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Extra kracht F</h3>
+        <div class="ctl">
+          <label for="fSlider"><span>Trekken (−) of duwen (+)</span> <output id="fSliderOut">0 N</output></label>
+          <input id="fSlider" type="range" min="-20" max="60" step="1" value="0">
+        </div>
+        <div class="buttons">
+          <button id="rampBtn" class="primary" type="button">F langzaam opdrijven</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <label class="pick">Massa
+          <select id="massSel">
+            <option value="1">1 kg</option>
+            <option value="3" selected>3 kg</option>
+            <option value="5">5 kg</option>
+          </select>
+        </label>
+        <label class="pick">Oppervlak
+          <select id="surfSel">
+            <option value="table" selected>houten tafel</option>
+            <option value="slope">helling van 20°</option>
+            <option value="ice">dun ijs</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">F<sub>z</sub> en F<sub>n</sub></button>
+          <button id="bendBtn" type="button">Doorbuiging</button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERB · fietsen aan constante snelheid</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptErb.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>ERB: fietsen aan constante snelheid</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Renner met de kracht F naar voren en de wrijvings- en weerstandskracht naar achteren"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Grafiek van de snelheid in functie van de tijd"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Kracht F renner</span><b id="rF"></b></div>
+      <div class="tile"><span>Wrijving en weerstand F<sub>w</sub></span><b id="rFw"></b></div>
+      <div class="tile"><span>Resulterende kracht</span><b id="rFres"></b></div>
+      <div class="tile"><span>Snelheid</span><b id="rV"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Kracht van de renner</h3>
+        <div class="ctl">
+          <label for="fSlider"><span>F</span> <output id="fSliderOut">600 N</output></label>
+          <input id="fSlider" type="range" min="0" max="1200" step="1" value="600">
+        </div>
+        <div class="buttons">
+          <button id="balanceBtn" class="primary" type="button">F even groot als F<sub>w</sub></button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <div class="buttons">
+          <button id="windBtn" type="button">Felle tegenwind</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">F<sub>z</sub> en F<sub>n</sub></button>
+          <button id="vBtn" type="button">Snelheid v</button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

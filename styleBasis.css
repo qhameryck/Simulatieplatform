@@ -1,0 +1,227 @@
+/* =========================================================
+   Simulatieplatform – basisopmaak
+   Eén stylesheet voor alle simulaties (zelfde kleuren en lettertypes
+   als de simulaties van trillingen en golven).
+   Elke simulatie heeft daarnaast een eigen stylesheet voor wat ze extra nodig heeft.
+   ========================================================= */
+
+
+/* ---------- 1. Basis-reset ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+
+/* ---------- 2. Variabelen (kleuren en lettertypes) ---------- */
+
+:root {
+  /* algemene kleuren */
+  --bg: #f3f5f7;        /* achtergrond pagina */
+  --panel: #ffffff;     /* achtergrond van de vakken */
+  --fg: #14202b;        /* gewone tekst */
+  --muted: #5b6b78;     /* minder belangrijke tekst */
+  --line: #d5dde3;      /* randen */
+
+  /* kleuren in de simulaties */
+  --mass: #e0662b;      /* voorwerp + hoofdknop + trekkracht P */
+  --trace: #1f6fd1;     /* grafieklijn */
+  --eq: #7a8a96;        /* hulplijnen */
+  --help: #1a9c6b;      /* het begrip dat oplicht */
+  --grid: #e6ebef;      /* rooster van de grafiek */
+  --ground: #8a6b4e;    /* ondergrond */
+  --fz: #7b4fb3;        /* zwaartekracht (paars) */
+  --fn: #1a9c6b;        /* normaalkracht (groen) */
+
+  /* feedback */
+  --ok: #1a7f52;
+  --ok-bg: #e5f5ec;
+  --bad: #b3261e;       /* ook: wrijvingskracht */
+  --bad-bg: #fbe9e7;
+
+  /* lettertypes */
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+
+/* ---------- 3. Pagina ---------- */
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: grid;
+  gap: 14px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.back:hover {
+  color: var(--fg);
+}
+
+
+/* ---------- 4. Titels ---------- */
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  margin: 0;
+}
+
+h2, h3 {
+  font-family: var(--display);
+  margin: 0 0 8px;
+}
+
+
+/* ---------- 5. Blokken ---------- */
+
+.block {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.block p {
+  margin: 0;
+}
+
+/* Vraag voor de klas */
+.predict {
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-left: 4px solid var(--mass);
+  padding-left: 10px;
+  margin: 0;
+}
+
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+
+/* ---------- 6. Schuifjes en keuzelijsten ---------- */
+
+.ctl {
+  display: grid;
+  gap: 4px;
+}
+
+.ctl label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.ctl output {
+  font-family: var(--mono);
+  color: var(--mass);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--mass);
+}
+
+select {
+  font-family: var(--body);
+  font-size: 1rem;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+
+/* ---------- 7. Knoppen ---------- */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--mass);
+  border-color: var(--mass);
+  color: #fff;
+}
+
+button.active {
+  background: var(--help);
+  border-color: var(--help);
+  color: #fff;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--trace);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 8. Uitleg die de leerkracht pas na de bespreking opent ---------- */
+
+details.reveal summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+details.reveal[open] summary {
+  margin-bottom: 10px;
+}
+
+details.reveal.misc {
+  border-left: 4px solid var(--bad);
+}
+
+details.reveal ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.definition-line {
+  font-size: 1.15rem;
+}
+
+[hidden] {
+  display: none !important;
+}

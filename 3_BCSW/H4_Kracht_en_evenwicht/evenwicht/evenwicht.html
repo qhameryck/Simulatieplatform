@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evenwicht · twee massa’s op een wip</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <link rel="stylesheet" href="styleEvenwicht.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptEvenwicht.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Evenwicht: twee massa’s op een wip</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Wip met twee massa’s, hun zwaartekracht en hun afstand tot het draaipunt"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Staven met de krachtmomenten M1, M2 en het resulterende krachtmoment"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Krachtmoment M<sub>1</sub></span><b id="rM1"></b></div>
+      <div class="tile"><span>Krachtmoment M<sub>2</sub></span><b id="rM2"></b></div>
+      <div class="tile"><span>M<sub>res</sub></span><b id="rMres"></b></div>
+      <div class="tile"><span>Normaalkracht F<sub>n</sub></span><b id="rFn"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Wip</h3>
+        <div class="buttons">
+          <button id="releaseBtn" class="primary" type="button">Loslaten</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <div class="ctl">
+          <label for="m1Slider"><span>m<sub>1</sub> (links)</span> <output id="m1SliderOut">30 kg</output></label>
+          <input id="m1Slider" type="range" min="0" max="60" step="1" value="30">
+        </div>
+        <div class="ctl">
+          <label for="r1Slider"><span>r<sub>1</sub></span> <output id="r1SliderOut">1,0 m</output></label>
+          <input id="r1Slider" type="range" min="0" max="1.8" step="0.1" value="1">
+        </div>
+        <div class="ctl">
+          <label for="m2Slider"><span>m<sub>2</sub> (rechts)</span> <output id="m2SliderOut">20 kg</output></label>
+          <input id="m2Slider" type="range" min="0" max="60" step="1" value="20">
+        </div>
+        <div class="ctl">
+          <label for="r2Slider"><span>r<sub>2</sub></span> <output id="r2SliderOut">1,0 m</output></label>
+          <input id="r2Slider" type="range" min="0" max="1.8" step="0.1" value="1">
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">Krachten</button>
+          <button id="armsBtn" type="button">Afstanden</button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

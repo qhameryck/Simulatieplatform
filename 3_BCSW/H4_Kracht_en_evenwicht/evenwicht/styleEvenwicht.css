@@ -1,0 +1,21 @@
+/* =========================================================
+   Evenwicht – wip met twee massa's
+   Hier staan vier schuifjes in de groep Opstelling: die groep krijgt meer plaats.
+   ========================================================= */
+
+.controls {
+  grid-template-columns: 1.2fr 1fr 2.4fr 1fr;
+}
+
+.group:nth-child(3) {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+
+.group:nth-child(3) h3 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+}

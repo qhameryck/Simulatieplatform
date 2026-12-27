@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust · duwen tegen een baal hooi</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptRust.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Rust: duwen tegen een baal hooi</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Jonas en Lukas duwen elk langs een kant tegen een baal hooi"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Krachten in de x-richting en in de y-richting"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Kracht F<sub>1</sub> (Jonas)</span><b id="rF1"></b></div>
+      <div class="tile"><span>Kracht F<sub>2</sub> (Lukas)</span><b id="rF2"></b></div>
+      <div class="tile"><span>F<sub>res,x</sub></span><b id="rFx"></b></div>
+      <div class="tile"><span>F<sub>res,y</sub></span><b id="rFy"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Duwkrachten</h3>
+        <div class="ctl">
+          <label for="f1Slider"><span>F<sub>1</sub>: Jonas duwt naar rechts</span> <output id="f1SliderOut">300 N</output></label>
+          <input id="f1Slider" type="range" min="0" max="500" step="10" value="300">
+        </div>
+        <div class="ctl">
+          <label for="f2Slider"><span>F<sub>2</sub>: Lukas duwt naar links</span> <output id="f2SliderOut">300 N</output></label>
+          <input id="f2Slider" type="range" min="0" max="500" step="10" value="300">
+        </div>
+        <div class="buttons">
+          <button id="equalBtn" class="primary" type="button">Even hard duwen</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">F<sub>z</sub> en F<sub>n</sub></button>
+          <button id="resBtn" type="button">F<sub>res</sub></button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

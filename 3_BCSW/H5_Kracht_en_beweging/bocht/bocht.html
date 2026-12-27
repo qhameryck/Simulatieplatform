@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snelheidsrichting · een auto in de bocht</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../../styleBasis.css">
+  <link rel="stylesheet" href="../../../styleSimulatie.css">
+  <script src="../../../scriptBasis.js" defer></script>
+  <script src="scriptBocht.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../../../index.html">← Terug naar overzicht</a>
+
+  <header>
+    <h1>Snelheidsrichting: een auto in de bocht</h1>
+  </header>
+
+  <!-- 1. Simulation: drawing on the left, graph on the right -->
+  <section class="block">
+    <div class="sim-grid">
+      <div class="stage"><canvas class="sim-scene" aria-label="Bovenaanzicht van een auto in een bocht met de snelheid en de wrijvingskracht"></canvas></div>
+      <div class="stage"><canvas class="sim-graph" aria-label="Grafiek van de nodige kracht en de maximale wrijvingskracht in functie van de snelheid"></canvas></div>
+    </div>
+
+    <!-- Live values, filled in by the script -->
+    <div class="readout" id="readout">
+      <div class="tile"><span>Snelheid</span><b id="rV"></b></div>
+      <div class="tile"><span>Nodig voor de bocht</span><b id="rNeed"></b></div>
+      <div class="tile"><span>Maximale wrijving</span><b id="rMax"></b></div>
+      <div class="tile"><span>Wrijving nu F<sub>w</sub></span><b id="rFw"></b></div>
+      <div class="tile"><span>Toestand</span><b id="rState" class="state"></b></div>
+    </div>
+  </section>
+
+  <!-- 2. Control panel -->
+  <section class="controlpanel">
+    <h2>Bediening</h2>
+    <div class="controls">
+
+      <div class="group">
+        <h3>Snelheid</h3>
+        <div class="ctl">
+          <label for="vSlider"><span>v</span> <output id="vSliderOut">40 km/h</output></label>
+          <input id="vSlider" type="range" min="10" max="70" step="1" value="40">
+        </div>
+        <div class="buttons">
+          <button id="startBtn" class="primary" type="button">Rijden</button>
+          <button id="resetBtn" type="button">Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Afspelen</h3>
+        <div class="buttons">
+          <button id="pauseBtn" type="button">Pauze</button>
+          <button id="slowBtn" type="button">Vertraagd ×0,5</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Opstelling</h3>
+        <label class="pick">Wegdek
+          <select id="roadSel">
+            <option value="dry" selected>droog</option>
+            <option value="wet">nat</option>
+            <option value="ice">ijzel</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="group">
+        <h3>Tonen</h3>
+        <div class="buttons">
+          <button id="forcesBtn" type="button">F<sub>w</sub></button>
+          <button id="vBtn" type="button">Snelheid v</button>
+          <button id="valuesBtn" type="button">Waarden</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
